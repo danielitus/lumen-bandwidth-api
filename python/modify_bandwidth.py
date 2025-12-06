@@ -59,8 +59,9 @@ def load_env_file(env_path: str = ".env") -> None:
                     os.environ[key] = value
 
 
-# Load .env file on import
-load_env_file()
+# Load .env file on import (check current dir first, then parent)
+load_env_file(".env")
+load_env_file("../.env")
 
 # OAuth endpoints
 AUTH_ENDPOINTS = {
